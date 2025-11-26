@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Навчальна платформа університету</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Навчальна платформа університету</h1>
+      <p>Вивчайте веб-безпеку на практиці через інтерактивні лабораторні роботи</p>
+    </div>
+  </header>
+  
+  <%- include('partials/nav') %>
+  
+  <main>
+    <div class="container">
+      <div class="card">
+        <h2>Ласкаво просимо на навчальну платформу!</h2>
+        <p>Ця освітня платформа надає практичні лабораторні роботи для вивчення вразливостей веб-додатків. Кожна лабораторна робота розроблена для навчання конкретних концепцій через практичні вправи.</p>
+        
+        <div class="alert alert-info">
+          <strong>Важливо:</strong> Ці лабораторні створені для навчання. Ніколи не тестуйте ці техніки на системах, які вам не належать або на які ви не маєте дозволу.
+        </div>
+        
+        <% if (!user) { %>
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <a href="/register" class="btn btn-primary">Зареєструватися</a>
+            <a href="/login" class="btn btn-secondary">Увійти</a>
+          </div>
+        <% } else { %>
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+            <a href="/lectures" class="btn btn-primary">Перейти до лекцій →</a>
+            <a href="/labs" class="btn btn-secondary">Лабораторні роботи →</a>
+          </div>
+        <% } %>
+      </div>
+      
+      <div class="card">
+        <h2>Категорії вразливостей</h2>
+        <div class="lab-grid">
+          <div class="lab-card" onclick="<%= user ? 'window.location.href=\'/lectures\'' : 'window.location.href=\'/login\'' %>">
+            <h3>SQL Injection</h3>
+            <span class="difficulty beginner">6 тем</span>
+            <p>Навчіться виявляти та експлуатувати SQL ін'єкції в контрольованому середовищі.</p>
+          </div>
+          
+          <div class="lab-card" onclick="<%= user ? 'window.location.href=\'/lectures\'' : 'window.location.href=\'/login\'' %>">
+            <h3>Cross-Site Scripting (XSS)</h3>
+            <span class="difficulty intermediate">8 тем</span>
+            <p>Опануйте XSS атаки, включаючи reflected, stored та DOM-based варіанти.</p>
+          </div>
+          
+          <div class="lab-card" onclick="<%= user ? 'window.location.href=\'/lectures\'' : 'window.location.href=\'/login\'' %>">
+            <h3>CSRF & Authentication</h3>
+            <span class="difficulty advanced">6 тем</span>
+            <p>Вивчіть CSRF атаки та типові помилки в системах автентифікації.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2>Швидкий старт</h2>
+        <div class="objective-list">
+          <ul>
+            <li>Виберіть категорію вразливості для вивчення</li>
+            <li>Починайте з лабораторних початкового рівня та просувайтесь до складніших</li>
+            <li>Кожна лабораторна містить підказки та цілі</li>
+            <li>Лабораторії можна запускати одним кліком</li>
+            <li>Всі матеріали доступні українською мовою</li>
+          </ul>
+        </div>
+        
+        <% if (!user) { %>
+          <a href="/login" class="btn btn-primary">Почати навчання →</a>
+        <% } else { %>
+          <a href="/lectures" class="btn btn-primary">Переглянути всі лекції →</a>
+        <% } %>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>© 2025 Навчальна платформа університету - Для освітніх цілей</p>
+    </div>
+  </footer>
+</body>
+</html>

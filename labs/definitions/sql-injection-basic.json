@@ -1,0 +1,26 @@
+{
+  "id": "sql-injection-basic",
+  "title": "Базова SQL-ін'єкція: Обхід автентифікації",
+  "description": "Навчіться виявляти та експлуатувати базову SQL-ін'єкцію для обходу системи входу",
+  "difficulty": "Початковий",
+  "category": "SQL Injection",
+  "task": "Перед вами простий додаток входу в систему. Використовуючи SQL-ін'єкцію, увійдіть як адміністратор без знання пароля. База даних містить таблицю users з полями: id, username, password, role.",
+  "goal": "Успішно увійти в систему як користувач 'admin' використовуючи SQL-ін'єкцію",
+  "hint": "Спробуйте використати SQL коментарі (--) та логічні оператори (OR) для обходу перевірки пароля. Подумайте, що станеться, якщо умова завжди буде TRUE.",
+  "solution_approach": "Використайте пейлоад: admin' OR '1'='1' -- у полі username",
+  "validation": {
+    "type": "login_success",
+    "expected_user": "admin",
+    "expected_role": "admin"
+  },
+  "resources": [
+    "SQL коментарі: -- або /* */",
+    "Логічні оператори: AND, OR",
+    "Цитати: ' (одинарна), \" (подвійна)"
+  ],
+  "lab_code": {
+    "vulnerable_endpoint": "/login",
+    "database_schema": "CREATE TABLE users (id INT, username VARCHAR(50), password VARCHAR(100), role VARCHAR(20))",
+    "vulnerable_query": "SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
+  }
+}

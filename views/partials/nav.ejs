@@ -1,0 +1,15 @@
+<nav>
+  <div class="container">
+    <a href="/" class="logo">Навчальна платформа</a>
+    <ul class="nav-links">
+      <% if (user) { %>
+        <li><a href="/lectures">Лекції</a></li>
+        <li><a href="/labs">Лабораторні</a></li>
+        <li><a href="/logout">Вихід (<%= user.username %>)</a></li>
+      <% } else { %>
+        <li><a href="/login">Вхід</a></li>
+        <li><a href="/register">Реєстрація</a></li>
+      <% } %>
+    </ul>
+  </div>
+</nav>

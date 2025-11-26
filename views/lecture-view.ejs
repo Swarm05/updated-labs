@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Навчальна платформа</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/nav') %>
+  
+  <div class="container">
+    <div style="margin: 2rem 0;">
+      <a href="/lectures" class="btn btn-secondary">← Назад до лекцій</a>
+    </div>
+    
+    <div class="lecture-content">
+      <%- content %>
+    </div>
+  </div>
+</body>
+</html>

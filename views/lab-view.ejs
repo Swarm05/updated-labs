@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Навчальна платформа</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/nav') %>
+  
+  <div class="container lab-view-container">
+    <!-- Back Button -->
+    <div class="lab-breadcrumb">
+      <a href="/labs" class="breadcrumb-link">← Назад до лабораторних</a>
+    </div>
+    
+    <!-- Lab Header -->
+    <div class="lab-view-header">
+      <div class="lab-header-content">
+        <div>
+          <h1 class="lab-view-title"><%= lab.title %></h1>
+          <p class="lab-view-subtitle"><%= lab.description %></p>
+        </div>
+      </div>
+      <div class="lab-status-indicator <%= lab.active ? 'active' : 'inactive' %>">
+        <span class="status-dot-large"></span>
+        <span class="status-text"><%= lab.active ? 'Активна' : 'Неактивна' %></span>
+      </div>
+    </div>
+    
+    <!-- Status Panel -->
+    <% if (lab.active) { %>
+      <div class="status-panel status-success">
+        <div class="status-info">
+          <strong>Статус:</strong> Лабораторія активна та готова до роботи
+        </div>
+      </div>
+    <% } else { %>
+      <div class="status-panel status-warning">
+        <div class="status-info">
+          <strong>Статус:</strong> Ця лабораторія ще не реалізована
+        </div>
+      </div>
+    <% } %>
+
+    <!-- Lab Content Grid -->
+    <div class="lab-content-grid">
+      <!-- Instructions Card -->
+      <div class="lab-info-card">
+        <div class="card-header">
+          <h3>Опис завдання</h3>
+        </div>
+        <div class="card-content">
+          <p><%= lab.task %></p>
+        </div>
+      </div>
+
+      <!-- Objective Card -->
+      <div class="lab-info-card">
+        <div class="card-header">
+          <h3>Мета</h3>
+        </div>
+        <div class="card-content">
+          <p><%= lab.goal %></p>
+        </div>
+      </div>
+
+      <!-- Hint Card -->
+      <div class="lab-info-card hint-card">
+        <div class="card-header">
+          <h3>Підказка</h3>
+        </div>
+        <div class="card-content">
+          <p><%= lab.hint %></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Lab Interface -->
+    <% if (lab.active) { %>
+      <div class="lab-interface-container">
+        <div class="interface-header">
+          <h3>Інтерфейс лабораторії</h3>
+          <a href="/lab-content/<%= lab.id %>" target="_blank" class="interface-link">
+            Відкрити в повному екрані ↗
+          </a>
+        </div>
+        <div class="iframe-wrapper">
+          <iframe class="lab-iframe" src="/lab-content/<%= lab.id %>" title="Lab Interface"></iframe>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>

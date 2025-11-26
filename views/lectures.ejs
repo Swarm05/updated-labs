@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Навчальна платформа</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Лекції з веб-безпеки</h1>
+      <p>Вивчайте сучасні техніки захисту веб-додатків</p>
+    </div>
+  </header>
+  
+  <%- include('partials/nav') %>
+  
+  <main>
+    <div class="container">
+      <div class="card">
+        <h2>Доступні лекції</h2>
+        <p>Кожна лекція містить детальне пояснення уразливостей та методів їх експлуатації з практичними прикладами коду.</p>
+        <div class="alert alert-info">
+          <strong>Порада:</strong> Рекомендуємо вивчати лекції послідовно, оскільки кожна наступна базується на знаннях з попередніх.
+        </div>
+      </div>
+      
+      <div class="lab-grid">
+        <% lectures.forEach(lecture => { %>
+          <div class="lab-card" onclick="window.location.href='/lectures/<%= lecture.id %>'">
+            <h3><%= lecture.title %></h3>
+            <% 
+              const descriptions = {
+                'csrf-complete': 'Зрозумійте принципи CSRF атак та методи захисту з токенами та SameSite cookies.',
+                'api-testing-complete': 'Навчіться тестувати REST та GraphQL API на вразливості, помилки конфігурації та проблеми авторизації.',
+                'authentication-complete': 'Вивчіть типові помилки в системах автентифікації, обхід паролів, багатофакторної автентифікації та захист від брутфорсу.',
+                'clickjacking-complete': 'Дізнайтеся про clickjacking атаки, frame busting та методи захисту через CSP та X-Frame-Options.',
+                'command-injection-complete': 'Опануйте OS command injection, blind command injection та захист від ін\'єкцій команд операційної системи.',
+                'information-disclosure-complete': 'Вивчіть методи витоку інформації через повідомлення про помилки, файли резервних копій, Git та налагоджувальні дані.',
+                'llm-attacks-complete': 'Дослідіть атаки на великі мовні моделі: prompt injection, витік даних та непряме prompt injection.',
+                'file-upload-complete': 'Навчіться виявляти та експлуатувати вразливості завантаження файлів, обхід валідації типу та remote code execution.',
+                'nosql-injection-complete': 'Зрозумійте NoSQL injection в MongoDB, operator injection та методи захисту NoSQL баз даних.',
+                'insecure-deserialization-complete': 'Вивчіть атаки десеріалізації, модифікацію об\'єктів, ін\'єкцію довільних даних та виконання коду.',
+                'jwt-attacks-complete': 'Опануйте атаки на JWT токени: підробку підписів, algorithm confusion, kid parameter injection та claims manipulation.',
+                'http-host-header-attacks-complete': 'Дослідіть атаки через Host заголовок, password reset poisoning, web cache poisoning та SSRF.',
+                'graphql-api-vulnerabilities-complete': 'Навчіться тестувати GraphQL API на introspection, authorization bypass, injection та DoS атаки.',
+                'http-request-smuggling-complete': 'Вивчіть контрабанду HTTP-запитів: CL.TE, TE.CL, HTTP/2 downgrade attacks та захист від request smuggling.'
+              };
+              const difficultyMap = {
+                'authentication-complete': 'Початковий',
+                'csrf-complete': 'Середній',
+                'clickjacking-complete': 'Початковий',
+                'command-injection-complete': 'Середній',
+                'api-testing-complete': 'Середній',
+                'file-upload-complete': 'Просунутий',
+                'graphql-api-vulnerabilities-complete': 'Просунутий',
+                'http-host-header-attacks-complete': 'Просунутий',
+                'http-request-smuggling-complete': 'Експертний',
+                'information-disclosure-complete': 'Початковий',
+                'insecure-deserialization-complete': 'Просунутий',
+                'jwt-attacks-complete': 'Просунутий',
+                'llm-attacks-complete': 'Середній',
+                'nosql-injection-complete': 'Середній'
+              };
+              const difficultyText = difficultyMap[lecture.id] || 'Середній';
+              const difficultyClass = difficultyText === 'Початковий' ? 'beginner' : 
+                                      difficultyText === 'Середній' ? 'intermediate' : 
+                                      difficultyText === 'Просунутий' ? 'advanced' : 'expert';
+            %>
+            <span class="difficulty <%= difficultyClass %>"><%= difficultyText %></span>
+            <p style="margin-top: 0.5rem; color: #6b7280;">
+              <%= descriptions[lecture.id] || 'Детальний матеріал з практичними прикладами.' %>
+            </p>
+            <div style="margin-top: 1rem;">
+              <a href="/lectures/<%= lecture.id %>" class="btn btn-primary" onclick="event.stopPropagation();">
+                Відкрити лекцію →
+              </a>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+      
+      <% if (lectures.length === 0) { %>
+        <p style="text-align: center; color: #6b7280; margin-top: 4rem;">
+          Лекції завантажуються...
+        </p>
+      <% } %>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>© 2025 Навчальна платформа університету - Для освітніх цілей</p>
+    </div>
+  </footer>
+</body>
+</html>

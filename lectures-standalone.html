@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекції - Навчальна платформа</title>
+  <style>
+    :root {
+      --primary-color: #9b59b6;
+      --primary-light: #b98cc4;
+      --primary-dark: #7d3c98;
+      --secondary-color: #3498db;
+      --success-color: #27ae60;
+      --warning-color: #f39c12;
+      --danger-color: #e74c3c;
+      --bg-primary: #f8f9fa;
+      --bg-white: #ffffff;
+      --text-primary: #2c3e50;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --dark-bg: #2c3e50;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* Main */
+    main {
+      padding: 3rem 0;
+      min-height: calc(100vh - 400px);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-white);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .card h2 {
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+    }
+
+    /* Lab Grid */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .lab-card {
+      background: var(--bg-white);
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 2px solid var(--border-color);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .lab-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(155, 89, 182, 0.2);
+    }
+
+    .lab-card h3 {
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Difficulty Badges */
+    .difficulty {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .difficulty.beginner {
+      background-color: var(--success-color);
+      color: white;
+    }
+
+    .difficulty.intermediate {
+      background-color: var(--warning-color);
+      color: white;
+    }
+
+    .difficulty.advanced {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .difficulty.expert {
+      background-color: #8e44ad;
+      color: white;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.375rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    /* Alert */
+    .alert {
+      padding: 1rem 1.5rem;
+      border-radius: 0.375rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid;
+    }
+
+    .alert-info {
+      background-color: #dbeafe;
+      border-color: var(--secondary-color);
+      color: #1e40af;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-bg);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>📚 Лекції з веб-безпеки</h1>
+      <p>Вивчайте сучасні техніки захисту веб-додатків</p>
+    </div>
+  </header>
+  
+  <main>
+    <div class="container">
+      <div class="card">
+        <h2>Доступні лекції</h2>
+        <p>Кожна лекція містить детальне пояснення уразливостей та методів їх експлуатації з практичними прикладами коду.</p>
+        <div class="alert alert-info">
+          <strong>📚 Порада:</strong> Рекомендуємо вивчати лекції послідовно, оскільки кожна наступна базується на знаннях з попередніх.
+        </div>
+      </div>
+      
+      <div class="lab-grid">
+        <!-- 1. Authentication -->
+        <div class="lab-card">
+          <h3>Вразливості автентифікації</h3>
+          <span class="difficulty beginner">Початковий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Вивчіть типові помилки в системах автентифікації, обхід паролів, багатофакторної автентифікації та захист від брутфорсу.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/authentication-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. CSRF -->
+        <div class="lab-card">
+          <h3>Міжсайтова підробка запиту (CSRF)</h3>
+          <span class="difficulty intermediate">Середній</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Зрозумійте принципи CSRF атак та методи захисту з токенами та SameSite cookies.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/csrf-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Clickjacking -->
+        <div class="lab-card">
+          <h3>Клікджекінг (Clickjacking)</h3>
+          <span class="difficulty beginner">Початковий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Дізнайтеся про clickjacking атаки, frame busting та методи захисту через CSP та X-Frame-Options.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/clickjacking-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Command Injection -->
+        <div class="lab-card">
+          <h3>Ін'єкція команд ОС (OS Command Injection)</h3>
+          <span class="difficulty intermediate">Середній</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Опануйте OS command injection, blind command injection та захист від ін'єкцій команд операційної системи.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/command-injection-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. API Testing -->
+        <div class="lab-card">
+          <h3>Тестування API</h3>
+          <span class="difficulty intermediate">Середній</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Навчіться тестувати REST та GraphQL API на вразливості, помилки конфігурації та проблеми авторизації.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/api-testing-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. File Upload -->
+        <div class="lab-card">
+          <h3>Вразливості завантаження файлів</h3>
+          <span class="difficulty advanced">Просунутий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Навчіться виявляти та експлуатувати вразливості завантаження файлів, обхід валідації типу та remote code execution.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/file-upload-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 7. GraphQL -->
+        <div class="lab-card">
+          <h3>Вразливості GraphQL API</h3>
+          <span class="difficulty advanced">Просунутий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Навчіться тестувати GraphQL API на introspection, authorization bypass, injection та DoS атаки.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/graphql-api-vulnerabilities-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 8. HTTP Host Header -->
+        <div class="lab-card">
+          <h3>Атаки через HTTP Host заголовок</h3>
+          <span class="difficulty advanced">Просунутий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Дослідіть атаки через Host заголовок, password reset poisoning, web cache poisoning та SSRF.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/http-host-header-attacks-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 9. HTTP Request Smuggling -->
+        <div class="lab-card">
+          <h3>Контрабанда HTTP-запитів (HTTP Request Smuggling)</h3>
+          <span class="difficulty expert">Експертний</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Вивчіть контрабанду HTTP-запитів: CL.TE, TE.CL, HTTP/2 downgrade attacks та захист від request smuggling.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/http-request-smuggling-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 10. Information Disclosure -->
+        <div class="lab-card">
+          <h3>Розкриття інформації (Information Disclosure)</h3>
+          <span class="difficulty beginner">Початковий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Вивчіть методи витоку інформації через повідомлення про помилки, файли резервних копій, Git та налагоджувальні дані.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/information-disclosure-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 11. Insecure Deserialization -->
+        <div class="lab-card">
+          <h3>Небезпечна десеріалізація (Insecure Deserialization)</h3>
+          <span class="difficulty advanced">Просунутий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Вивчіть атаки десеріалізації, модифікацію об'єктів, ін'єкцію довільних даних та виконання коду.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/insecure-deserialization-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 12. JWT -->
+        <div class="lab-card">
+          <h3>Атаки на JWT</h3>
+          <span class="difficulty advanced">Просунутий</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Опануйте атаки на JWT токени: підробку підписів, algorithm confusion, kid parameter injection та claims manipulation.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/jwt-attacks-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 13. LLM Attacks -->
+        <div class="lab-card">
+          <h3>Атаки на великі мовні моделі (LLM)</h3>
+          <span class="difficulty intermediate">Середній</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Дослідіть атаки на великі мовні моделі: prompt injection, витік даних та непряме prompt injection.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/llm-attacks-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+
+        <!-- 14. NoSQL Injection -->
+        <div class="lab-card">
+          <h3>NoSQL ін'єкції</h3>
+          <span class="difficulty intermediate">Середній</span>
+          <p style="margin-top: 0.5rem; color: #6b7280;">
+            Зрозумійте NoSQL injection в MongoDB, operator injection та методи захисту NoSQL баз даних.
+          </p>
+          <div style="margin-top: 1rem;">
+            <a href="/lectures/nosql-injection-complete" class="btn btn-primary">
+              Відкрити лекцію →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>© 2025 Навчальна платформа університету - Для освітніх цілей</p>
+    </div>
+  </footer>
+</body>
+</html>

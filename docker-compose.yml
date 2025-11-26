@@ -1,0 +1,34 @@
+services:
+  study-platform:
+    build: .
+    container_name: study-platform-university
+    ports:
+      - "3000:3000"           # Головний додаток
+      # Labs run on the same port as main app via /lab-content routes
+    volumes:
+      - ./lectures:/app/lectures:ro  # Read-only лекції
+      - ./labs:/app/labs
+      - ./views:/app/views
+      - ./public:/app/public
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - TZ=Europe/Kiev
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    networks:
+      - study-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  study-network:
+    driver: bridge

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Навчальна платформа</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Лабораторні роботи</h1>
+      <p>Практичні завдання для відпрацювання навичок веб-безпеки</p>
+    </div>
+  </header>
+  
+  <%- include('partials/nav') %>
+  
+  <main>
+    <div class="container">
+      <div class="card">
+        <h2>Доступні лабораторні роботи</h2>
+        <p>Кожна лабораторна робота має практичне завдання для відпрацювання навичок виявлення та експлуатації вразливостей.</p>
+        <div class="alert alert-info">
+          <strong>Важливо:</strong> Ці лабораторні створені виключно для навчальних цілей. Ніколи не використовуйте ці техніки на системах, які вам не належать.
+        </div>
+      </div>
+      
+      <div class="lab-grid">
+        <% labs.forEach(lab => { %>
+          <div class="lab-card" onclick="window.location.href='/labs/<%= lab.id %>'">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.5rem;">
+              <h3 style="margin: 0;"><%= lab.title %></h3>
+              <span class="lab-status <%= lab.active ? 'active' : 'inactive' %>" onclick="event.stopPropagation();">
+                <%= lab.active ? 'Активна' : 'Неактивна' %>
+              </span>
+            </div>
+            <span class="difficulty <%= lab.difficulty %>"><%= lab.difficulty %></span>
+            <p style="margin-top: 0.5rem; color: var(--text-light);">
+              <%= lab.description %>
+            </p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+              <a href="/labs/<%= lab.id %>" class="btn btn-primary" onclick="event.stopPropagation();">
+                <%= lab.active ? 'Продовжити' : 'Почати' %>
+              </a>
+              <% if (lab.active) { %>
+                <span class="btn btn-success" style="cursor: default;" onclick="event.stopPropagation();">
+                  Запущено
+                </span>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+      
+      <% if (labs.length === 0) { %>
+        <p style="text-align: center; color: var(--text-light); margin-top: 4rem;">
+          Лабораторні роботи завантажуються...
+        </p>
+      <% } %>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>© 2025 Навчальна платформа університету - Для освітніх цілей</p>
+    </div>
+  </footer>
+</body>
+</html>
